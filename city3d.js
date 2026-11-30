@@ -5,7 +5,7 @@ const container = document.createElement("div");
 
 container.style.cssText = `
   width:100%;
-  height:340px;
+  height:420px;
   position:relative;
   overflow:hidden;
   border-radius:16px;
@@ -22,7 +22,7 @@ scene.background = new THREE.Color(0x080f1c);
 scene.fog = new THREE.Fog(0x080f1c, 65, 150);
 
 const camera = new THREE.PerspectiveCamera(
-  42, container.clientWidth / 340, 0.1, 200
+  42, container.clientWidth / 420, 0.1, 200
 );
 
 camera.position.set(35, 28, 35);
@@ -33,7 +33,7 @@ const renderer = new THREE.WebGLRenderer({
   powerPreference: "high-performance"
 });
 
-renderer.setSize(container.clientWidth, 340);
+renderer.setSize(container.clientWidth, 420);
 renderer.setPixelRatio(
   Math.min(window.devicePixelRatio, 1.5)
 );
@@ -378,9 +378,9 @@ new ResizeObserver(() => {
   const width = container.clientWidth;
   if (!width) return;
 
-  camera.aspect = width / 340;
+  camera.aspect = width / 420;
   camera.updateProjectionMatrix();
-  renderer.setSize(width, 340);
+  renderer.setSize(width, 420);
 }).observe(container);
 
 let last = performance.now();
@@ -758,3 +758,360 @@ function animateConstruction(now) {
 }
 
 requestAnimationFrame(animateConstruction);
+
+// ========================================
+// MEGACORP 3.1 — PREMIUM GRAPHICS
+// ========================================
+
+const premium = new THREE.Group();
+city.add(premium);
+
+const premiumGlow = [];
+const premiumWater = [];
+const premiumParticles = [];
+
+const asphaltMat = material(0x303743);
+const marbleMat = material(0xc8cbd0, 0.2, 0.25);
+const chromeMat = material(0xb6c5d4, 0.85, 0.2);
+
+function glowMaterial(color) {
+  return new THREE.MeshStandardMaterial({
+    color: color,
+    emissive: color,
+    emissiveIntensity: 2
+  });
+}
+
+const warmGlow = glowMaterial(0xffc46b);
+const blueGlow = glowMaterial(0x39baff);
+const whiteGlow = glowMaterial(0xe8f4ff);
+
+premiumGlow.push(warmGlow, blueGlow, whiteGlow);
+
+// Уличные фонари
+
+function streetLamp(x, z) {
+
+  const lamp = new THREE.Group();
+  lamp.position.set(x, 0, z);
+  premium.add(lamp);
+
+  box(0.12, 2.8, 0.12,
+    0, 1.4, 0, chromeMat, lamp);
+
+  box(0.8, 0.12, 0.12,
+    0.35, 2.8, 0, chromeMat, lamp);
+
+  box(0.4, 0.09, 0.3,
+    0.65, 2.72, 0, warmGlow, lamp);
+
+  box(0.4, 0.15, 0.4,
+    0, 0.08, 0, concrete, lamp);
+}
+
+for (let i = -17; i <= 17; i += 6) {
+  streetLamp(i, -1.9);
+  streetLamp(i, 1.9);
+  streetLamp(-1.9, i);
+  streetLamp(1.9, i);
+}
+
+// Корпоративные вывески
+
+function makeSign(text, x, y, z, width) {
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = 1024;
+  canvas.height = 256;
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#101824";
+  ctx.fillRect(0, 0, 1024, 256);
+
+  ctx.strokeStyle = "#dfbd79";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(12, 12, 1000, 232);
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = "bold 100px Arial";
+  ctx.fillStyle = "#f4d797";
+
+  ctx.shadowColor = "#ffc56b";
+  ctx.shadowBlur = 20;
+
+  ctx.fillText(text, 512, 128, 950);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+
+  const signMaterial = new THREE.MeshStandardMaterial({
+    map: texture,
+    emissiveMap: texture,
+    emissive: 0xffffff,
+    emissiveIntensity: 1.2,
+    side: THREE.DoubleSide
+  });
+
+  const sign = new THREE.Mesh(
+    new THREE.PlaneGeometry(width, width / 4),
+    signMaterial
+  );
+
+  sign.position.set(x, y, z);
+
+  premium.add(sign);
+  premiumGlow.push(signMaterial);
+}
+
+makeSign("MEGACORP", 6, 16, 8.53, 4.8);
+makeSign("GLOBAL HQ", 6, 13, 8.54, 3.8);
+makeSign("FINANCE", -6, 8, 8.53, 4);
+makeSign("TECHNOLOGY", 6, 11, -3.47, 4);
+
+// Парковка
+
+const parking = new THREE.Group();
+
+parking.position.set(-16, 0, -6);
+premium.add(parking);
+
+box(5, 0.12, 8,
+  0, 0.08, 0, asphaltMat, parking);
+
+for (let i = 0; i < 5; i++) {
+
+  const z = -3 + i * 1.5;
+
+  box(1.8, 0.02, 0.06,
+    0, 0.17, z, marbleMat, parking);
+
+  if (i !== 2) {
+
+    const paint = material(
+      [0xffffff, 0x2853b0, 0xa82727, 0x161616][i % 4],
+      0.6, 0.3
+    );
+
+    box(1.45, 0.35, 0.7,
+      0, 0.35, z + 0.55, paint, parking);
+
+    box(0.65, 0.23, 0.6,
+      0, 0.64, z + 0.55, glass, parking);
+  }
+}
+
+// Фонтан
+
+const fountain = new THREE.Group();
+fountain.position.set(16, 0, -6);
+premium.add(fountain);
+
+cylinder(
+  2.5, 0.5,
+  0, 0.25, 0,
+  marbleMat, fountain
+);
+
+const waterMat = new THREE.MeshStandardMaterial({
+  color: 0x168cc4,
+  metalness: 0.45,
+  roughness: 0.15,
+  transparent: true,
+  opacity: 0.8,
+  emissive: 0x0877bd,
+  emissiveIntensity: 0.4
+});
+
+cylinder(
+  2.2, 0.08,
+  0, 0.54, 0,
+  waterMat, fountain
+);
+
+cylinder(
+  0.65, 0.9,
+  0, 0.95, 0,
+  marbleMat, fountain
+);
+
+for (let i = 0; i < 3; i++) {
+
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(
+      0.7 + i * 0.4,
+      0.035, 8, 48
+    ),
+    blueGlow
+  );
+
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 0.62;
+
+  fountain.add(ring);
+  premiumWater.push(ring);
+}
+
+// Анимированные капли воды
+
+const dropGeometry =
+  new THREE.SphereGeometry(0.065, 6, 6);
+
+const dropMat = new THREE.MeshBasicMaterial({
+  color: 0x80dfff
+});
+
+for (let i = 0; i < 65; i++) {
+
+  const drop = new THREE.Mesh(
+    dropGeometry, dropMat
+  );
+
+  fountain.add(drop);
+
+  premiumParticles.push({
+    mesh: drop,
+    phase: Math.random(),
+    angle: Math.random() * Math.PI * 2,
+    radius: 0.5 + Math.random() * 1.3
+  });
+}
+
+// Декоративные клумбы
+
+for (const x of [-16, 16]) {
+
+  box(3, 0.35, 3,
+    x, 0.18, 16, marbleMat, premium);
+
+  box(2.7, 0.15, 2.7,
+    x, 0.43, 16, green, premium);
+
+  for (let i = 0; i < 5; i++) {
+
+    const flower = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.25, 0),
+      material(i % 2 ? 0xe9b651 : 0xb63a55)
+    );
+
+    flower.position.set(
+      x + Math.cos(i * 1.25) * 0.8,
+      0.75,
+      16 + Math.sin(i * 1.25) * 0.8
+    );
+
+    premium.add(flower);
+  }
+}
+
+// Неоновое оформление небоскрёба
+
+for (const dx of [-2.53, 2.53]) {
+  for (const dz of [-2.53, 2.53]) {
+
+    box(
+      0.055, 19, 0.055,
+      6 + dx, 9.85, 6 + dz,
+      warmGlow, premium
+    );
+  }
+}
+
+// Площадь перед штаб-квартирой
+
+box(8, 0.1, 2,
+  6, 0.08, 9.8, marbleMat, premium);
+
+for (let i = -3; i <= 3; i++) {
+
+  box(0.07, 0.04, 1.8,
+    6 + i, 0.15, 9.8,
+    gold, premium);
+}
+
+// Исправление расположения предприятий.
+// Предотвращает наложение зданий при покупке.
+
+function layoutEnterprises() {
+
+  ownedBuildings.forEach((building, index) => {
+
+    building.position.set(
+      (index % 5 - 2) * 10,
+      0,
+      25 + Math.floor(index / 5) * 10
+    );
+  });
+}
+
+window.addEventListener(
+  "megacorp:assets",
+  layoutEnterprises
+);
+
+layoutEnterprises();
+
+// Анимация премиальных эффектов
+
+function animatePremium(now) {
+
+  requestAnimationFrame(animatePremium);
+
+  if (
+    document.hidden ||
+    !home.classList.contains("active")
+  ) return;
+
+  const time = now / 1000;
+
+  premiumGlow.forEach(mat => {
+
+    mat.emissiveIntensity = night ? 2.2 : 0.2;
+
+  });
+
+  premiumWater.forEach((ring, i) => {
+
+    const scale =
+      1 + Math.sin(time * 2 + i) * 0.12;
+
+    ring.scale.setScalar(scale);
+
+  });
+
+  premiumParticles.forEach(particle => {
+
+    const t =
+      (time * 0.75 + particle.phase) % 1;
+
+    const radius = t * particle.radius;
+
+    particle.mesh.position.set(
+
+      Math.cos(particle.angle) * radius,
+
+      1.4 + 4 * t * (1 - t) * 2,
+
+      Math.sin(particle.angle) * radius
+
+    );
+  });
+
+  waterMat.emissiveIntensity =
+    night ? 0.6 : 0.1;
+}
+
+requestAnimationFrame(animatePremium);
+
+// Улучшение качества отображения
+
+renderer.outputColorSpace =
+  THREE.SRGBColorSpace;
+
+renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio, 1.5)
+);
+
+console.log("MEGACORP 3.1 GRAPHICS LOADED");
