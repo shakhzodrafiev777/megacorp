@@ -3,318 +3,306 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEGACORP</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEGACORP 2.0</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
-:root {
-  --bg: #080c14;
-  --panel: #141c29;
-  --gold: #dfbd79;
-  --green: #43d99a;
-  --muted: #8996ab;
-  --border: #273346;
+:root{
+  --bg:#080d15;
+  --panel:#121c2a;
+  --gold:#e5c17c;
+  --green:#42dfa0;
+  --muted:#8e9caf;
+  --border:#263447;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: #f4f6fa;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#f5f7fa;
+  font-family:Arial,sans-serif;
 }
-
-.app {
-  max-width: 1000px;
-  margin: auto;
-  padding: 22px 16px 110px;
+.app{
+  max-width:1100px;
+  margin:auto;
+  padding:20px 15px 110px;
 }
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 28px;
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:24px;
 }
-
-.logo {
-  color: var(--gold);
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: 3px;
+.logo{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:var(--gold);
 }
-
-.subtitle {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--muted);
-  margin-top: 6px;
+.subtitle{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:6px;
 }
-
-.status {
-  color: var(--green);
-  font-size: 12px;
+.status{
+  font-size:11px;
+  color:var(--green);
 }
-
-.card {
-  background: linear-gradient(145deg,#182232,#101722);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 22px;
-  margin-bottom: 16px;
+.card{
+  padding:20px;
+  margin-bottom:14px;
+  background:linear-gradient(145deg,#192536,#101722);
+  border:1px solid var(--border);
+  border-radius:16px;
 }
-
-.hero {
-  background: radial-gradient(
-    ellipse at top right,
-    #334154, #111a28 65%
-  );
-  min-height: 180px;
+.hero{
+  background:radial-gradient(
+    ellipse at top right,#374759,#121b29 70%);
 }
-
-.label {
-  color: var(--muted);
-  font-size: 13px;
+.label{
+  color:var(--muted);
+  font-size:12px;
 }
-
-.balance {
-  color: var(--gold);
-  font-size: 40px;
-  font-weight: bold;
-  margin: 14px 0;
+.balance{
+  font-size:36px;
+  color:var(--gold);
+  font-weight:800;
+  margin:12px 0;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
 }
-
-.metric {
-  font-size: 23px;
-  font-weight: bold;
-  margin-top: 10px;
+.metric{
+  font-size:22px;
+  font-weight:bold;
+  margin-top:10px;
+  overflow-wrap:anywhere;
 }
-
-h2 {
-  font-size: 20px;
-  margin-top: 0;
+.green{color:var(--green)}
+.gold{color:var(--gold)}
+h2{font-size:20px;margin:0 0 16px}
+h3{font-size:17px;margin:10px 0}
+p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.6;
 }
-
-h3 {
-  font-size: 17px;
+button,input,select{font:inherit}
+button{cursor:pointer}
+.action{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(120deg,#eed398,#b58a46);
+  color:#15120b;
+  font-weight:bold;
+  margin-top:10px;
 }
-
-p {
-  color: var(--muted);
-  line-height: 1.6;
-  font-size: 14px;
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
 }
-
-input, select, button {
-  font: inherit;
+input,select{
+  width:100%;
+  padding:14px;
+  background:#090f19;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin:8px 0 14px;
 }
-
-input, select {
-  width: 100%;
-  background: #0c121d;
-  border: 1px solid var(--border);
-  color: white;
-  padding: 15px;
-  border-radius: 10px;
-  margin: 7px 0 14px;
-  outline: none;
+.page{display:none}
+.page.active{display:block}
+.nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:10;
+  background:#101824;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:center;
+  padding:12px 3px max(16px,env(safe-area-inset-bottom));
 }
-
-button {
-  cursor: pointer;
+.nav button{
+  flex:1;
+  max-width:160px;
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-size:10px;
+  padding:5px 1px;
 }
-
-.action {
-  width: 100%;
-  border: none;
-  border-radius: 10px;
-  padding: 15px;
-  color: #15120b;
-  background: linear-gradient(120deg,#edce91,#b48c48);
-  font-weight: bold;
+.nav button.active{color:var(--gold)}
+.nav span{
+  display:block;
+  font-size:21px;
+  margin-bottom:6px;
 }
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+.badge{
+  display:inline-block;
+  color:var(--gold);
+  border:1px solid #65583e;
+  border-radius:5px;
+  font-size:10px;
+  padding:6px 8px;
 }
-
-.nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  background: #101722;
-  border-top: 1px solid var(--border);
-  padding: 12px 4px max(16px,env(safe-area-inset-bottom));
+.asset-icon{
+  font-size:42px;
+  background:#253245;
+  border-radius:12px;
+  padding:12px;
+  display:inline-block;
 }
-
-.nav button {
-  background: none;
-  color: var(--muted);
-  border: none;
-  flex: 1;
-  max-width: 180px;
-  font-size: 11px;
-  padding: 6px 2px;
+.asset-price{
+  font-size:22px;
+  font-weight:bold;
+  color:var(--gold);
 }
-
-.nav button.active {
-  color: var(--gold);
+.asset-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
 }
-
-.nav span {
-  display: block;
-  font-size: 22px;
-  margin-bottom: 7px;
+.entry{
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
 }
-
-.page { display: none; }
-.page.active { display: block; }
-
-.badge {
-  display: inline-block;
-  border: 1px solid #695b3c;
-  color: var(--gold);
-  border-radius: 6px;
-  padding: 6px 10px;
-  font-size: 11px;
+.entry:last-child{border:0}
+#message{
+  display:none;
+  border-radius:10px;
+  padding:15px;
+  margin-bottom:15px;
+  overflow-wrap:anywhere;
 }
-
-.entry {
-  border-bottom: 1px solid var(--border);
-  padding: 16px 0;
+#message.error{
+  display:block;
+  background:#41232b;
+  color:#ffb2b2;
 }
-
-.entry:last-child {
-  border-bottom: none;
+#message.success{
+  display:block;
+  background:#163d30;
+  color:#77ffbc;
 }
-
-#message {
-  display: none;
-  padding: 14px;
-  border-radius: 10px;
-  background: #30232a;
-  color: #ffb9b9;
-  margin-bottom: 16px;
-  overflow-wrap: anywhere;
-}
-
-#message.visible { display: block; }
-
-@media(max-width:400px) {
-  .balance { font-size: 32px; }
-  .card { padding: 16px; }
-  .logo { font-size: 22px; }
+@media(max-width:400px){
+  .card{padding:15px}
+  .balance{font-size:29px}
+  .metric{font-size:17px}
+  .logo{font-size:21px}
 }
 </style>
 </head>
-
 <body>
+
 <div class="app">
 
 <header>
-  <div>
-    <div class="logo">MEGACORP</div>
-    <div class="subtitle">GLOBAL CORPORATE WAR</div>
-  </div>
-  <div class="status" id="status">Подключение...</div>
+<div>
+  <div class="logo">MEGACORP</div>
+  <div class="subtitle">GLOBAL CORPORATE WAR 2.0</div>
+</div>
+<div class="status" id="status">CONNECTING</div>
 </header>
 
 <div id="message"></div>
 
 <section class="page active" id="home">
 
-  <div class="card hero">
-    <div class="label">Ваш личный капитал</div>
-    <div class="balance" id="balance">—</div>
-    <div class="badge">GLOBAL ECONOMY</div>
-    <p id="welcome">Загрузка аккаунта...</p>
-  </div>
+<div class="card hero">
+  <div class="label">Личный капитал</div>
+  <div class="balance" id="balance">—</div>
+  <div class="badge">GLOBAL ECONOMY</div>
+  <p id="welcome">Загрузка аккаунта...</p>
+</div>
 
-  <div class="grid">
-    <div class="card">
-      <div class="label">Уровень</div>
-      <div class="metric" id="level">—</div>
-    </div>
-    <div class="card">
-      <div class="label">Корпорации</div>
-      <div class="metric" id="corpCount">—</div>
-    </div>
-  </div>
-
+<div class="grid">
   <div class="card">
-    <h2>Штаб-квартира</h2>
-    <div id="companyInfo">
-      <p>Загрузка данных...</p>
-    </div>
-    <button class="action" id="corpButton">
-      Управление корпорацией
-    </button>
+    <div class="label">Доход в час</div>
+    <div class="metric green" id="hourly">—</div>
   </div>
-
   <div class="card">
-    <h2>Глобальный рынок</h2>
-    <p>
-      Создавайте международные компании,
-      развивайте технологии и конкурируйте
-      с другими предпринимателями.
-    </p>
-    <button class="action" onclick="showPage('ranking')">
-      Мировой рейтинг
-    </button>
+    <div class="label">Предприятия</div>
+    <div class="metric" id="assetCount">—</div>
   </div>
+</div>
+
+<div class="card">
+  <div class="label">Накопленный доход</div>
+  <div class="balance green" id="pending">—</div>
+  <button class="action" id="collectButton"
+          onclick="collectIncome()" disabled>
+    Получить прибыль
+  </button>
+</div>
+
+<div class="card">
+  <h2>Штаб-квартира</h2>
+  <div id="companyInfo">Загрузка...</div>
+  <button class="action" onclick="showPage('corporation')">
+    Управление корпорацией
+  </button>
+</div>
+
+<div class="card">
+  <h2>Международный бизнес</h2>
+  <p>Приобретайте предприятия и расширяйте
+     свою корпоративную империю.</p>
+  <button class="action" onclick="showPage('market')">
+    Открыть рынок предприятий
+  </button>
+</div>
+
 </section>
 
 <section class="page" id="corporation">
 
-  <div class="card" id="createCard">
-    <h2>Создание корпорации</h2>
-    <p>Начните историю своей бизнес-империи.</p>
+<div class="card" id="createCard">
+  <h2>Основать корпорацию</h2>
 
-    <form id="createForm">
-      <label class="label">Название компании</label>
-      <input id="corpName" placeholder="Название"
-             minlength="3" maxlength="40" required>
+  <form id="createForm">
+    <label class="label">Название компании</label>
+    <input id="corpName" minlength="3" maxlength="40"
+           placeholder="Название корпорации" required>
 
-      <label class="label">Отрасль бизнеса</label>
-      <select id="industry">
-        <option value="technology">Технологии</option>
-        <option value="energy">Энергетика</option>
-        <option value="banking">Банковское дело</option>
-        <option value="automotive">Автомобилестроение</option>
-        <option value="aviation">Авиация</option>
-        <option value="real_estate">Недвижимость</option>
-        <option value="electronics">Электроника</option>
-        <option value="logistics">Логистика</option>
-        <option value="pharmaceutical">Фармацевтика</option>
-        <option value="retail">Торговля</option>
-        <option value="space">Космическая отрасль</option>
-      </select>
+    <label class="label">Отрасль</label>
+    <select id="industry"></select>
 
-      <button class="action" id="createButton" type="submit">
-        Основать корпорацию
-      </button>
-    </form>
+    <button class="action" id="createButton" type="submit">
+      Создать корпорацию
+    </button>
+  </form>
+</div>
+
+<div id="corporationsList"></div>
+
+<div class="card">
+  <h2>Мои предприятия</h2>
+  <div id="assetsList"></div>
+</div>
+
+</section>
+
+<section class="page" id="market">
+  <div class="card">
+    <div class="badge">MEGACORP EXCHANGE</div>
+    <h2 style="margin-top:15px">Рынок предприятий</h2>
+    <div class="label">Доступные средства</div>
+    <div class="balance" id="marketBalance">—</div>
   </div>
-
-  <div id="corporationsList"></div>
+  <div id="marketList">Загрузка...</div>
 </section>
 
 <section class="page" id="ranking">
   <div class="card">
     <h2>Мировой рейтинг</h2>
-    <p>Крупнейшие корпорации MEGACORP</p>
     <div id="rankingList"></div>
   </div>
 </section>
@@ -322,7 +310,6 @@ button:disabled {
 <section class="page" id="news">
   <div class="card">
     <h2>MEGACORP NEWS</h2>
-    <p>Мировые экономические события</p>
     <div id="newsList"></div>
   </div>
 </section>
@@ -331,13 +318,14 @@ button:disabled {
   <div class="card">
     <h2>Профиль предпринимателя</h2>
     <div id="profileInfo"></div>
-  </div>
-  <div class="card">
-    <h3>MEGACORP</h3>
-    <p>Версия 1.0.0 — Foundation</p>
-    <button class="action" onclick="loadProfile()">
+    <button class="action" onclick="refresh()">
       Обновить данные
     </button>
+  </div>
+  <div class="card">
+    <h3>MEGACORP 2.0</h3>
+    <p>GLOBAL ECONOMY UPDATE</p>
+    <p>Онлайн-симулятор международного бизнеса.</p>
   </div>
 </section>
 
@@ -345,13 +333,16 @@ button:disabled {
 
 <nav class="nav">
   <button data-page="home" class="active">
-    <span>🏢</span>Главная
+    <span>🏠</span>Главная
   </button>
   <button data-page="corporation">
-    <span>💼</span>Компания
+    <span>🏢</span>Компания
+  </button>
+  <button data-page="market">
+    <span>💼</span>Рынок
   </button>
   <button data-page="ranking">
-    <span>🌐</span>Рейтинг
+    <span>🏆</span>Рейтинг
   </button>
   <button data-page="news">
     <span>📰</span>Новости
@@ -362,81 +353,108 @@ button:disabled {
 </nav>
 
 <script>
+
 const API =
   "https://megacorp-api.stark-empire-777.workers.dev";
 
 const tg = window.Telegram?.WebApp;
-
 const $ = id => document.getElementById(id);
 
+let player = null;
+let corporations = [];
+let assets = [];
+let catalog = [];
+let pendingIncome = 0;
+let busy = false;
+let currentPage = "home";
+
 const industries = {
-  technology: "Технологии",
-  energy: "Энергетика",
-  banking: "Банковское дело",
-  automotive: "Автомобилестроение",
-  aviation: "Авиация",
-  real_estate: "Недвижимость",
-  electronics: "Электроника",
-  logistics: "Логистика",
-  pharmaceutical: "Фармацевтика",
-  retail: "Торговля",
-  space: "Космическая отрасль"
+  technology:"Технологии",
+  energy:"Энергетика",
+  banking:"Банковское дело",
+  automotive:"Автомобилестроение",
+  aviation:"Авиация",
+  real_estate:"Недвижимость",
+  electronics:"Электроника",
+  logistics:"Логистика",
+  pharmaceutical:"Фармацевтика",
+  retail:"Торговля",
+  space:"Космическая отрасль"
+};
+
+const assetIcons = {
+  1:"🏢",
+  2:"🏬",
+  3:"🏭",
+  4:"🚚",
+  5:"🔬",
+  6:"🛢️",
+  7:"✈️",
+  8:"🏙️"
 };
 
 const errors = {
-  TELEGRAM_AUTH_FAILED: "Ошибка авторизации Telegram.",
-  CORPORATION_ALREADY_EXISTS: "У вас уже есть корпорация.",
-  NAME_ALREADY_EXISTS: "Название компании уже занято.",
-  INVALID_NAME: "Название должно содержать 3–40 символов.",
-  INVALID_INDUSTRY: "Выберите допустимую отрасль.",
-  SERVER_ERROR: "Ошибка сервера."
+  TELEGRAM_AUTH_FAILED:"Ошибка авторизации Telegram.",
+  NOT_ENOUGH_MONEY:"Недостаточно денежных средств.",
+  CREATE_CORPORATION_FIRST:"Сначала создайте корпорацию.",
+  CORPORATION_ALREADY_EXISTS:"У вас уже есть корпорация.",
+  NAME_ALREADY_EXISTS:"Название уже занято.",
+  INVALID_NAME:"Название должно содержать 3–40 символов.",
+  INVALID_INDUSTRY:"Выберите отрасль.",
+  INVALID_ASSET:"Предприятие не найдено.",
+  SERVER_ERROR:"Ошибка сервера.",
+  NOT_FOUND:"Серверный маршрут не найден."
 };
 
-function money(value) {
+$("industry").innerHTML =
+  Object.entries(industries).map(([key,name]) =>
+    `<option value="${key}">${name}</option>`
+  ).join("");
+
+function money(value){
   return "$" + Number(value || 0).toLocaleString("ru-RU");
 }
 
-function escapeHTML(value) {
+function esc(value){
   return String(value ?? "").replace(
     /[&<>"']/g,
-    char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]
+    c => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    })[c]
   );
 }
 
-function showError(message) {
-  $("message").textContent = message;
-  $("message").classList.add("visible");
+function message(text,type="error"){
+  $("message").textContent = text;
+  $("message").className = type;
+  window.scrollTo(0,0);
 }
 
-function clearError() {
-  $("message").classList.remove("visible");
+function clearMessage(){
+  $("message").className = "";
 }
 
-async function api(path, data = {}) {
-  if (!tg?.initData) {
-    throw new Error("Откройте игру через Telegram-бота.");
+async function api(path,data={}){
+  if(!tg?.initData){
+    throw new Error("Запустите игру через Telegram-бота.");
   }
 
-  const response = await fetch(API + path, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
+  const response = await fetch(API + path,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
       ...data,
-      initData: tg.initData
+      initData:tg.initData
     })
   });
 
   const result = await response.json();
 
-  if (!response.ok || result.error) {
+  if(!response.ok || result.error){
     throw new Error(
       errors[result.error] ||
       result.error ||
@@ -447,172 +465,321 @@ async function api(path, data = {}) {
   return result;
 }
 
-async function loadProfile() {
-  try {
-    clearError();
+function renderProfile(){
+  if(!player) return;
 
-    const data = await api("/api/profile");
-    const player = data.player;
-    const corporations = data.corporations || [];
+  $("balance").textContent = money(player.balance);
+  $("marketBalance").textContent = money(player.balance);
 
-    $("status").textContent = "● ONLINE";
-    $("balance").textContent = money(player.balance);
-    $("level").textContent = player.level;
-    $("corpCount").textContent = corporations.length;
+  $("welcome").textContent =
+    "Добро пожаловать, " + player.username;
 
-    $("welcome").textContent =
-      "Добро пожаловать, " + player.username;
+  $("createCard").hidden = corporations.length > 0;
 
-    $("profileInfo").innerHTML = `
-      <p>Игрок: ${escapeHTML(player.username)}</p>
-      <p>ID: ${escapeHTML(player.telegram_id)}</p>
-      <p>Капитал: ${money(player.balance)}</p>
-      <p>Уровень: ${escapeHTML(player.level)}</p>
-      <p>Опыт: ${escapeHTML(player.experience)}</p>
+  $("profileInfo").innerHTML = `
+    <p>Игрок: ${esc(player.username)}</p>
+    <p>Telegram ID: ${esc(player.telegram_id)}</p>
+    <p>Капитал: ${money(player.balance)}</p>
+    <p>Уровень: ${esc(player.level)}</p>
+    <p>Опыт: ${esc(player.experience)}</p>
+  `;
+
+  if(corporations.length){
+    const c = corporations[0];
+
+    $("companyInfo").innerHTML = `
+      <div class="badge">ACTIVE CORPORATION</div>
+      <h3>${esc(c.name)}</h3>
+      <p>${esc(industries[c.industry] || c.industry)}</p>
+      <p>Уровень корпорации: ${esc(c.level)}</p>
     `;
 
-    $("createCard").hidden = corporations.length > 0;
+    $("corporationsList").innerHTML = `
+      <div class="card">
+        <div class="badge">HEADQUARTERS</div>
+        <h2 style="margin-top:15px">${esc(c.name)}</h2>
+        <p>Отрасль: ${esc(industries[c.industry] || c.industry)}</p>
+        <p>Стоимость акции: ${money(c.share_price)}</p>
+        <p>Количество акций: ${esc(c.total_shares)}</p>
+        <p>Репутация: ${esc(c.reputation)}</p>
+        <button class="action" onclick="showPage('market')">
+          Купить предприятие
+        </button>
+      </div>
+    `;
+  }else{
+    $("companyInfo").innerHTML =
+      "<p>У вас пока нет корпорации.</p>";
 
-    if (corporations.length) {
-      const corp = corporations[0];
-
-      $("companyInfo").innerHTML = `
-        <h3>${escapeHTML(corp.name)}</h3>
-        <p>${escapeHTML(industries[corp.industry] || corp.industry)}</p>
-        <div class="metric">${money(corp.capital)}</div>
-        <p>Капитал компании</p>
-      `;
-
-      $("corpButton").textContent = "Управление корпорацией";
-
-      $("corporationsList").innerHTML =
-        corporations.map(c => `
-          <div class="card">
-            <div class="badge">CORPORATION</div>
-            <h2>${escapeHTML(c.name)}</h2>
-            <p>${escapeHTML(industries[c.industry] || c.industry)}</p>
-            <p>Капитал: ${money(c.capital)}</p>
-            <p>Стоимость акции: ${money(c.share_price)}</p>
-            <p>Количество акций: ${escapeHTML(c.total_shares)}</p>
-            <p>Репутация: ${escapeHTML(c.reputation)}</p>
-            <p>Уровень: ${escapeHTML(c.level)}</p>
-          </div>
-        `).join("");
-
-    } else {
-      $("companyInfo").innerHTML =
-        "<p>У вас пока нет корпорации. Создайте первую компанию.</p>";
-
-      $("corpButton").textContent = "Создать корпорацию";
-      $("corporationsList").innerHTML = "";
-    }
-
-  } catch (error) {
-    $("status").textContent = "OFFLINE";
-    showError(error.message);
+    $("corporationsList").innerHTML = "";
   }
 }
 
-async function loadRanking() {
+function renderAssets(){
+  $("assetCount").textContent = assets.length;
+
+  $("pending").textContent = money(pendingIncome);
+
+  const hourly = assets.reduce(
+    (sum,a) => sum + Number(a.income),0
+  );
+
+  $("hourly").textContent = "+" + money(hourly);
+
+  $("collectButton").disabled =
+    busy || pendingIncome <= 0;
+
+  $("assetsList").innerHTML = assets.map(a => `
+    <div class="entry">
+      <h3>🏢 ${esc(a.name)}</h3>
+      <p>Стоимость: ${money(a.price)}</p>
+      <p>Уровень: ${esc(a.level)}</p>
+      <div class="green">+${money(a.income)} / час</div>
+      <p>Накоплено: ${money(a.pending_income)}</p>
+    </div>
+  `).join("") || "<p>Предприятий пока нет.</p>";
+}
+
+function renderMarket(){
+  $("marketList").innerHTML = catalog.map(a => {
+
+    const available = player &&
+      player.balance >= a.price &&
+      corporations.length > 0;
+
+    return `
+      <div class="card">
+        <div class="asset-row">
+          <div>
+            <div class="asset-icon">
+              ${assetIcons[a.id] || "🏢"}
+            </div>
+          </div>
+          <div style="flex:1">
+            <h3>${esc(a.name)}</h3>
+            <div class="green">+${money(a.income)} / час</div>
+            <p>Пассивный доход</p>
+          </div>
+        </div>
+        <div class="asset-price">${money(a.price)}</div>
+
+        <button class="action"
+          onclick="buyAsset(${Number(a.id)})"
+          ${available && !busy ? "" : "disabled"}>
+          ${
+            !corporations.length
+              ? "Создайте корпорацию"
+              : available
+                ? "Купить предприятие"
+                : "Недостаточно средств"
+          }
+        </button>
+      </div>
+    `;
+  }).join("") || "<p>Каталог пока пуст.</p>";
+}
+
+async function refresh(){
+  try{
+    clearMessage();
+
+    const [profile,business] = await Promise.all([
+      api("/api/profile"),
+      api("/api/business/assets")
+    ]);
+
+    player = profile.player;
+    corporations = profile.corporations || [];
+    assets = business.assets || [];
+    pendingIncome = Number(business.pending_income || 0);
+
+    renderProfile();
+    renderAssets();
+    renderMarket();
+
+    $("status").textContent = "● ONLINE";
+    return true;
+
+  }catch(error){
+    $("status").textContent = "OFFLINE";
+    message(error.message);
+    return false;
+  }
+}
+
+async function loadMarket(){
+  try{
+    const data = await api("/api/business/catalog");
+    catalog = data.catalog || [];
+    renderMarket();
+  }catch(error){
+    message(error.message);
+  }
+}
+
+async function buyAsset(id){
+  if(busy) return;
+
+  const item = catalog.find(a => a.id === id);
+  if(!item || !player) return;
+
+  busy = true;
+  renderMarket();
+  renderAssets();
+
+  try{
+    await api("/api/business/buy",{asset_id:id});
+
+    const refreshed = await refresh();
+
+    if(refreshed){
+      message("Предприятие приобретено!","success");
+    }
+
+    tg?.HapticFeedback?.notificationOccurred("success");
+
+  }catch(error){
+    message(error.message);
+  }finally{
+    busy = false;
+    renderMarket();
+    renderAssets();
+  }
+}
+
+async function collectIncome(){
+  if(busy || pendingIncome <= 0) return;
+
+  busy = true;
+  renderAssets();
+  renderMarket();
+
+  try{
+    await api("/api/business/collect");
+
+    const refreshed = await refresh();
+
+    if(refreshed){
+      message("Накопленная прибыль получена!","success");
+    }
+
+  }catch(error){
+    message(error.message);
+  }finally{
+    busy = false;
+    renderAssets();
+    renderMarket();
+  }
+}
+
+async function loadRanking(){
   $("rankingList").textContent = "Загрузка...";
 
-  try {
+  try{
     const data = await api("/api/ranking");
 
     $("rankingList").innerHTML =
-      data.ranking.map((corp, index) => `
+      data.ranking.map((c,i) => `
         <div class="entry">
-          <strong>
-            #${index + 1} ${escapeHTML(corp.name)}
-          </strong>
-          <p>${escapeHTML(industries[corp.industry] || corp.industry)}</p>
-          <div style="color:#dfbd79">
-            ${money(corp.capital)}
-          </div>
+          <h3>#${i+1} ${esc(c.name)}</h3>
+          <p>${esc(industries[c.industry] || c.industry)}</p>
+          <div class="gold">${money(c.capital)}</div>
         </div>
       `).join("") || "<p>Корпораций пока нет.</p>";
 
-  } catch (error) {
+  }catch(error){
     $("rankingList").textContent = error.message;
   }
 }
 
-async function loadNews() {
+async function loadNews(){
   $("newsList").textContent = "Загрузка...";
 
-  try {
+  try{
     const data = await api("/api/news");
 
     $("newsList").innerHTML =
-      data.news.map(item => `
+      data.news.map(n => `
         <div class="entry">
-          <strong>${escapeHTML(item.title)}</strong>
-          <p>${escapeHTML(item.content)}</p>
-          <small>${escapeHTML(item.created_at)}</small>
+          <h3>${esc(n.title)}</h3>
+          <p>${esc(n.content)}</p>
+          <small>${esc(n.created_at)}</small>
         </div>
       `).join("") || "<p>Новостей пока нет.</p>";
 
-  } catch (error) {
+  }catch(error){
     $("newsList").textContent = error.message;
   }
 }
 
-function showPage(page) {
-  document.querySelectorAll(".page").forEach(el => {
-    el.classList.toggle("active", el.id === page);
-  });
+async function showPage(page){
+  currentPage = page;
+  clearMessage();
 
-  document.querySelectorAll(".nav button").forEach(el => {
-    el.classList.toggle("active", el.dataset.page === page);
-  });
+  document.querySelectorAll(".page").forEach(el =>
+    el.classList.toggle("active",el.id === page)
+  );
 
-  window.scrollTo(0, 0);
+  document.querySelectorAll(".nav button").forEach(el =>
+    el.classList.toggle("active",el.dataset.page === page)
+  );
 
-  if (page === "ranking") loadRanking();
-  if (page === "news") loadNews();
+  window.scrollTo(0,0);
+
+  if(page === "market"){
+    if(!catalog.length) await loadMarket();
+    await refresh();
+  }
+
+  if(page === "home" || page === "corporation"){
+    await refresh();
+  }
+
+  if(page === "ranking") loadRanking();
+  if(page === "news") loadNews();
 }
 
-document.querySelectorAll(".nav button").forEach(button => {
-  button.addEventListener("click", () => {
-    showPage(button.dataset.page);
-  });
-});
+document.querySelectorAll(".nav button").forEach(button =>
+  button.onclick = () => showPage(button.dataset.page)
+);
 
-$("corpButton").onclick = () => showPage("corporation");
-
-$("createForm").addEventListener("submit", async event => {
+$("createForm").addEventListener("submit",async event => {
   event.preventDefault();
-  clearError();
 
-  const button = $("createButton");
-  button.disabled = true;
-  button.textContent = "Создание...";
+  if(busy) return;
 
-  try {
-    await api("/api/corporation/create", {
-      name: $("corpName").value.trim(),
-      industry: $("industry").value
+  busy = true;
+  $("createButton").disabled = true;
+
+  try{
+    await api("/api/corporation/create",{
+      name:$("corpName").value.trim(),
+      industry:$("industry").value
     });
 
-    await loadProfile();
-    showPage("corporation");
-    tg?.HapticFeedback?.notificationOccurred("success");
+    const refreshed = await refresh();
 
-  } catch (error) {
-    showError(error.message);
+    if(refreshed){
+      message("Корпорация успешно создана!","success");
+    }
 
-  } finally {
-    button.disabled = false;
-    button.textContent = "Основать корпорацию";
+  }catch(error){
+    message(error.message);
+  }finally{
+    busy = false;
+    $("createButton").disabled = false;
+    renderMarket();
+    renderAssets();
   }
 });
 
-if (tg) {
+if(tg){
   tg.ready();
   tg.expand();
 }
 
-loadProfile();
+refresh();
+
 </script>
 </body>
 </html>
