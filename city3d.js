@@ -408,15 +408,353 @@ function animate(now) {
 
   if (!dragging) angle += dt * 0.035;
 
-  camera.position.set(
-    Math.cos(angle) * distance,
-    distance * 0.68,
-    Math.sin(angle) * distance
-  );
+  const focusZ = showDistrict ? 30 : 0;
 
-  camera.lookAt(0, 5, 0);
+camera.position.set(
+  Math.cos(angle) * distance,
+  distance * 0.68,
+  focusZ + Math.sin(angle) * distance
+);
+
+camera.lookAt(0, 5, focusZ);
 
   renderer.render(scene, camera);
 }
 
 requestAnimationFrame(animate);
+
+const ownedDistrict = new THREE.Group();
+city.add(ownedDistrict);
+
+const ownedBuildings = [];
+const constructionAnimations = [];
+
+const assetTypes = {
+  "Малый офис": 1,
+  "Торговый центр": 2,
+  "Завод электроники": 3,
+  "Логистический центр": 4,
+  "Исследовательский центр": 5,
+  "Нефтеперерабатывающий завод": 6,
+  "Международный аэропорт": 7,
+  "Корпоративный небоскрёб": 8
+};
+
+const steel = material(0x71859a, 0.7, 0.3);
+const white = material(0xd8e0e8);
+const dark = material(0x172536);
+const green = material(0x286b48);
+const red = material(0x963a32);
+
+function cylinder(r, h, x, y, z, mat, parent) {
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(r, r, h, 24),
+    mat
+  );
+
+  mesh.position.set(x, y, z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+
+  return mesh;
+}
+
+function createEnterprise(asset, index, animateBuild) {
+  const group = new THREE.Group();
+
+  const column = index % 5;
+  const row = Math.floor(index / 5);
+
+  group.position.set(
+    (column - 2) * 10,
+    0,
+    25 + row * 10
+  );
+
+  ownedDistrict.add(group);
+
+  const type = assetTypes[asset.name] || 1;
+
+  box(9, 0.4, 9, 0, 0.2, 0, concrete, group);
+
+  box(8.5, 0.1, 8.5, 0, 0.45, 0, dark, group);
+
+  switch (type) {
+
+    // Малый офис
+    case 1:
+      box(4.5, 5, 4.5,
+        0, 3, 0, facade, group);
+
+      box(4.8, 0.3, 4.8,
+        0, 5.65, 0, gold, group);
+
+      box(2, 1, 0.4,
+        0, 1, 2.5, glass, group);
+
+      break;
+
+    // Торговый центр
+    case 2:
+      box(7.5, 3, 6,
+        0, 2, 0, white, group);
+
+      box(7, 2, 0.3,
+        0, 2, 3.1, glass, group);
+
+      box(7.8, 0.25, 6.3,
+        0, 3.65, 0, gold, group);
+
+      box(3, 0.5, 2,
+        0, 3.8, 0, glass, group);
+
+      break;
+
+    // Завод электроники
+    case 3:
+      box(7, 3.5, 6,
+        0, 2.2, 0, steel, group);
+
+      for (let j = -2; j <= 2; j++) {
+        box(0.7, 1.3, 0.15,
+          j * 1.3, 2.5, 3.1,
+          glass, group);
+      }
+
+      cylinder(0.45, 5,
+        -2.5, 3, -2,
+        steel, group);
+
+      cylinder(0.45, 6,
+        2.5, 3.5, -2,
+        steel, group);
+
+      break;
+
+    // Логистический центр
+    case 4:
+      box(7.4, 3, 6,
+        0, 2, 0, steel, group);
+
+      for (let j = -1; j <= 1; j++) {
+        box(1.5, 2, 0.2,
+          j * 2.1, 1.5, 3.1,
+          dark, group);
+      }
+
+      box(1.1, 0.9, 2.2,
+        -2, 0.95, 3.8,
+        red, group);
+
+      box(1.1, 0.9, 2.2,
+        2, 0.95, 3.8,
+        white, group);
+
+      break;
+
+    // Исследовательский центр
+    case 5:
+      box(6, 3.5, 6,
+        0, 2.2, 0, glass, group);
+
+      cylinder(2, 1,
+        0, 4.5, 0,
+        steel, group);
+
+      const dome = new THREE.Mesh(
+        new THREE.SphereGeometry(
+          1.9, 24, 16,
+          0, Math.PI * 2,
+          0, Math.PI / 2
+        ),
+        glass
+      );
+
+      dome.position.set(0, 5, 0);
+      group.add(dome);
+
+      break;
+
+    // Нефтеперерабатывающий завод
+    case 6:
+      for (const x of [-2, 2]) {
+        for (const z of [-2, 2]) {
+          cylinder(
+            1.35, 3,
+            x, 2, z,
+            steel, group
+          );
+        }
+      }
+
+      cylinder(0.35, 7,
+        0, 4, 0,
+        red, group);
+
+      box(7, 0.3, 0.3,
+        0, 3.7, 0,
+        steel, group);
+
+      break;
+
+    // Международный аэропорт
+    case 7:
+      box(7.5, 0.15, 3,
+        0, 0.55, -2,
+        roadMat, group);
+
+      for (let j = -3; j <= 3; j++) {
+        box(0.45, 0.03, 0.1,
+          j, 0.65, -2,
+          white, group);
+      }
+
+      box(6.5, 2, 2.5,
+        0, 1.5, 2.5,
+        glass, group);
+
+      cylinder(0.5, 5,
+        3.3, 3, 1.8,
+        steel, group);
+
+      cylinder(0.85, 0.8,
+        3.3, 5.8, 1.8,
+        glass, group);
+
+      const plane = new THREE.Group();
+
+      box(2.8, 0.22, 0.4,
+        0, 0.2, 0,
+        white, plane);
+
+      box(0.5, 0.12, 2.4,
+        0, 0.2, 0,
+        white, plane);
+
+      box(0.4, 0.5, 0.1,
+        -1, 0.45, 0,
+        gold, plane);
+
+      plane.position.set(0, 0.7, -2);
+      group.add(plane);
+
+      break;
+
+    // Корпоративный небоскрёб
+    case 8:
+      box(6, 14, 6,
+        0, 7.5, 0,
+        facade, group);
+
+      box(4.5, 5, 4.5,
+        0, 17, 0,
+        facade, group);
+
+      box(3, 3, 3,
+        0, 21, 0,
+        glass, group);
+
+      box(3.3, 0.3, 3.3,
+        0, 22.65, 0,
+        gold, group);
+
+      cylinder(0.08, 3,
+        0, 24.2, 0,
+        gold, group);
+
+      break;
+  }
+
+  group.userData.assetId = asset.id;
+  ownedBuildings.push(group);
+
+  if (animateBuild) {
+    group.scale.y = 0.01;
+
+    constructionAnimations.push({
+      group,
+      start: performance.now()
+    });
+  }
+
+  return group;
+}
+
+function updateOwnedDistrict(assets) {
+  const limited = assets.slice(0, 30);
+
+  const existingIds = new Set(
+    ownedBuildings.map(
+      b => b.userData.assetId
+    )
+  );
+
+  limited.forEach((asset, index) => {
+    if (!existingIds.has(asset.id)) {
+      createEnterprise(asset, index, true);
+    }
+  });
+}
+
+window.addEventListener(
+  "megacorp:assets",
+  event => updateOwnedDistrict(event.detail)
+);
+
+if (Array.isArray(window.megacorpAssets)) {
+  updateOwnedDistrict(window.megacorpAssets);
+}
+
+const districtButton = document.createElement("button");
+
+districtButton.textContent = "Мои предприятия";
+
+districtButton.style.cssText = `
+  position:absolute;
+  left:12px;
+  bottom:12px;
+  padding:10px;
+  background:#101824dd;
+  border:1px solid #9b865f;
+  border-radius:9px;
+  color:#e5c17c;
+  font-weight:bold;
+`;
+
+container.appendChild(districtButton);
+
+let showDistrict = false;
+
+districtButton.onclick = () => {
+  showDistrict = !showDistrict;
+
+  districtButton.textContent =
+    showDistrict ? "Бизнес-квартал" : "Мои предприятия";
+};
+
+function animateConstruction(now) {
+  requestAnimationFrame(animateConstruction);
+
+  for (
+    let i = constructionAnimations.length - 1;
+    i >= 0;
+    i--
+  ) {
+    const item = constructionAnimations[i];
+
+    const progress = Math.min(
+      (now - item.start) / 1600, 1
+    );
+
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    item.group.scale.y = Math.max(0.01, eased);
+
+    if (progress >= 1) {
+      constructionAnimations.splice(i, 1);
+    }
+  }
+}
+
+requestAnimationFrame(animateConstruction);
