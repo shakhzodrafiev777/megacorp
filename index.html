@@ -444,6 +444,7 @@ async function api(path,data={}){
   }
 
   const response = await fetch(API + path,{
+    signal: AbortSignal.timeout(15000),
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({
@@ -787,6 +788,5 @@ if(tg){
 
 refresh();
 
-<script type="module" src="./city3d.js"></script>
 </body>
 </html>
