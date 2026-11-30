@@ -591,6 +591,13 @@ async function refresh(){
     player = profile.player;
     corporations = profile.corporations || [];
     assets = business.assets || [];
+    window.megacorpAssets = assets;
+
+window.dispatchEvent(
+  new CustomEvent("megacorp:assets", {
+    detail: assets
+  })
+);
     pendingIncome = Number(business.pending_income || 0);
 
     renderProfile();
